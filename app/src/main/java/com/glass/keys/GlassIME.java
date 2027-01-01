@@ -37,11 +37,14 @@ public class GlassIME extends InputMethodService {
     }
     @Override
     public View onCreateInputView() {
+     @Override
+    public View onCreateInputView() {
         letters.clear();
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xEE6FA8FF, 0xEE1B2A49}));
+        root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xEAE6FAFF, 0xEE1B2A49}));
         root.setPadding(dp(4), dp(8), dp(4), dp(12));
+
         for (String s : new String[]{"qwertyuiop", "asdfghjkl", "zxcvbnm"}) {
             LinearLayout r = row();
             for (char c : s.toCharArray()) {
@@ -52,6 +55,7 @@ public class GlassIME extends InputMethodService {
             }
             root.addView(r);
         }
+
         LinearLayout b = row();
         b.addView(key("Shift", 1.5f, () -> {
             caps = !caps;
@@ -74,5 +78,7 @@ public class GlassIME extends InputMethodService {
         }));
         root.addView(b);
         return root;
+    }
+
     }
 }
